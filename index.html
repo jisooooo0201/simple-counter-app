@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>CLASS MOVIE — Go wild for the grand finale!</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: #f5f3ef;
+      background: #101010;
+      font-family: Arial, "Noto Sans JP", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 7%;
+      border-bottom: 1px solid #ffffff30;
+    }
+
+    .logo {
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: .22em;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      font-size: 10px;
+      letter-spacing: .15em;
+    }
+
+    nav a {
+      color: #d1d1d1;
+      transition: color .2s;
+    }
+
+    nav a:hover { color: #f91500; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 720px;
+      height: 100vh;
+      place-items: center;
+      overflow: hidden;
+      text-align: center;
+      background:
+        linear-gradient(180deg, #10101070, #10101020 45%, #101010),
+        radial-gradient(ellipse at 50% 43%, #b53a3055, transparent 38%),
+        linear-gradient(135deg, #34383b, #17191b 55%, #29211f);
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      opacity: .35;
+      background: repeating-linear-gradient(
+        115deg,
+        transparent 0 12%,
+        #ffffff08 12.2% 12.4%,
+        transparent 12.6% 25%
+      );
+      animation: light-move 12s linear infinite;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 110px 20px 70px;
+      animation: rise-in 1s ease both;
+    }
+
+    .eyebrow {
+      margin: 0 0 24px;
+      color: #f06b5d;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: .4em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(64px, 13vw, 150px);
+      font-weight: 900;
+      line-height: .9;
+      letter-spacing: -.08em;
+      text-shadow: 0 8px 40px #0008;
+    }
+
+    h1 span {
+      display: block;
+      color: #e34b3e;
+    }
+
+    .catchcopy {
+      margin: 30px 0 38px;
+      font-size: clamp(13px, 2vw, 18px);
+      letter-spacing: .24em;
+    }
+
+    .watch-button {
+      display: inline-flex;
+      min-width: 190px;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 17px 24px;
+      border: 1px solid #ffffff8a;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: .2em;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+
+    .watch-button:hover {
+      transform: translateY(-3px);
+      border-color: #e34b3e;
+      background: #e34b3e;
+    }
+
+    .play { color: #f06b5d; font-size: 13px; }
+    .watch-button:hover .play { color: white; }
+
+    .hero-note {
+      position: absolute;
+      right: 7%;
+      bottom: 38px;
+      color: #c4c4c4;
+      font-size: 9px;
+      letter-spacing: .2em;
+      writing-mode: vertical-rl;
+    }
+
+    .scroll {
+      position: absolute;
+      bottom: 30px;
+      left: 7%;
+      color: #c4c4c4;
+      font-size: 9px;
+      letter-spacing: .2em;
+    }
+
+    .scroll::after {
+      display: inline-block;
+      width: 44px;
+      height: 1px;
+      margin: 0 0 3px 12px;
+      background: #e34b3e;
+      content: "";
+    }
+
+    .movie-section {
+      padding: 100px 7%;
+      background: #151515;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      color: #e34b3e;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: .3em;
+    }
+
+    .section-heading {
+      margin: 0 0 38px;
+      font-size: clamp(27px, 5vw, 44px);
+      letter-spacing: .06em;
+    }
+
+    .video-frame {
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid #ffffff2b;
+      background: radial-gradient(ellipse at center, #353535, #171717 70%);
+      box-shadow: 0 20px 70px #0008;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: transparent;
+    }
+
+    .video-caption {
+      max-width: 1000px;
+      margin: 16px auto 0;
+      color: #999;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-align: right;
+    }
+
+    .message {
+      padding: 110px 20px 120px;
+      text-align: center;
+      background: #101010;
+    }
+
+    .message .section-title { margin-bottom: 26px; }
+
+    .message h2 {
+      margin: 0;
+      font-size: clamp(28px, 6vw, 58px);
+      line-height: 1.8;
+      letter-spacing: .12em;
+    }
+
+    .message h2 span { color: #e34b3e; }
+
+    .message p {
+      margin: 25px auto 0;
+      color: #aaa;
+      font-size: 12px;
+      line-height: 2.2;
+      letter-spacing: .1em;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 25px 7%;
+      border-top: 1px solid #ffffff20;
+      color: #888;
+      font-size: 9px;
+      letter-spacing: .14em;
+    }
+
+    .footer-info {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #aaa;
+    }
+
+    .footer-info span {
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    .footer-info b {
+      color: #e34b3e;
+      font-size: 16px;
+    }
+
+    /* ログイン画面 */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 42%, #9b302c55, transparent 40%),
+        #101010;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+
+    .login-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .login-box {
+      width: min(390px, 100%);
+      padding: 42px 34px;
+      border: 1px solid #ffffff35;
+      background: #101010c9;
+      box-shadow: 0 20px 80px #0009;
+      text-align: center;
+      animation: rise-in .8s ease both;
+    }
+
+    .login-kicker {
+      color: #e34b3e;
+      font-size: 10px;
+      letter-spacing: .35em;
+    }
+
+    .login-box h2 {
+      margin: 14px 0 8px;
+      font-size: 28px;
+      letter-spacing: .12em;
+    }
+
+    .login-hint {
+      margin: 0 0 18px;
+      color: #aaa;
+      font-size: 11px;
+    }
+
+    .login-box input {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      padding: 15px;
+      border: 1px solid #ffffff35;
+      outline: none;
+      background: #ffffff0b;
+      color: white;
+      font-size: 13px;
+    }
+
+    .login-box input:focus { border-color: #e34b3e; }
+
+    .login-box button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 16px;
+      border: 0;
+      background: #e34b3e;
+      color: white;
+      font-weight: bold;
+      letter-spacing: .15em;
+      cursor: pointer;
+    }
+
+    .login-box button:disabled {
+      opacity: .7;
+      cursor: wait;
+    }
+
+    .login-error {
+      min-height: 20px;
+      margin: 14px 0 0;
+      color: #f06b5d;
+      font-size: 12px;
+    }
+
+    /* 全画面の「ようこそ」演出 */
+    .auth-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #101010;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+
+    .auth-screen.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .auth-screen.is-leaving { opacity: 0; }
+
+    .auth-message {
+      color: #f5f3ef;
+      font-size: clamp(30px, 8vw, 80px);
+      font-weight: bold;
+      letter-spacing: .18em;
+      text-align: center;
+      text-shadow: 0 0 35px #e34b3e90;
+      animation: auth-pop .7s ease both;
+    }
+
+    .auth-message span {
+      display: block;
+      margin-top: 18px;
+      color: #e34b3e;
+      font-size: 12px;
+      letter-spacing: .45em;
+    }
+
+    .auth-countdown {
+      margin: 28px 0 0;
+      color: #d5d2cc;
+      font-size: 14px;
+      letter-spacing: .12em;
+      text-shadow: none;
+    }
+
+    .auth-countdown b {
+      padding: 0 5px;
+      color: #e34b3e;
+      font-size: 28px;
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes light-move {
+      from { transform: translateX(-3%); }
+      to { transform: translateX(3%); }
+    }
+
+    @keyframes auth-pop {
+      from {
+        opacity: 0;
+        transform: scale(.9);
+        letter-spacing: .35em;
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+        letter-spacing: .18em;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 20px 6%; }
+      nav { gap: 14px; font-size: 8px; }
+      .logo { font-size: 11px; }
+      .hero { min-height: 650px; }
+      .catchcopy { letter-spacing: .12em; }
+      .movie-section { padding: 75px 6%; }
+      .video-caption { font-size: 8px; }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px 6%;
+      }
+
+      .footer-info {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .footer-info span { font-size: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 最初に表示するログイン画面 -->
+  <div class="login-screen" id="login-screen">
+    <form class="login-box" id="login-form">
+      <p class="login-kicker">CLASS MOVIE 2026</p>
+      <p class="login-hint">このURLやQRコードの共有はおやめください。</p>
+      <h2>9年1組</h2>
+      <p class="login-hint">IDとパスワードを入力してください</p>
+
+      <input
+        type="text"
+        name="username"
+        placeholder="ID"
+        autocomplete="username"
+        required
+      >
+
+      <input
+        type="password"
+        name="password"
+        placeholder="PASSWORD"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" id="login-button">ENTER</button>
+      <p class="login-error" id="login-error"></p>
+    </form>
+  </div>
+
+  <!-- ログイン後の全画面メッセージ -->
+  <div class="auth-screen" id="auth-screen">
+    <div class="auth-message">
+      ようこそ
+      <span>WELCOME TO OUR CLASS MOVIE</span>
+      <p class="auth-countdown">
+        卒業まであと <b id="auth-countdown">--</b> 日
+      </p>
+    </div>
+  </div>
+
+  <header>
+    <a class="logo" href="#top">CLASS MOVIE</a>
+    <nav>
+      <a href="#trailer">TRAILER</a>
+      <a href="#message">ABOUT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-content">
+        <p class="eyebrow">OUR CLASS PRESENTS</p>
+        <h1>Go wild for <span>the grand finale!</span></h1>
+        <p class="catchcopy">青春を、焼きつけろ。</p>
+        <a class="watch-button" href="#trailer">
+          <span class="play">▶</span>
+          WATCH THE TRAILER
+        </a>
+      </div>
+      <span class="scroll">SCROLL</span>
+      <span class="hero-note">このクラスで過ごした、最後の季節。</span>
+    </section>
+
+    <section class="movie-section" id="trailer">
+      <p class="section-title">01 — TRAILER</p>
+      <h2 class="section-heading">予告編</h2>
+
+      <div class="video-frame">
+        <video controls playsinline preload="metadata">
+          <source src="teaser.mp4" type="video/mp4">
+          お使いのブラウザは動画再生に対応していません。
+        </video>
+      </div>
+
+      <p class="video-caption">CLASS MOVIE 2026 — OFFICIAL TEASER</p>
+    </section>
+
+    <section class="message" id="message">
+      <p class="section-title">02 — ABOUT</p>
+      <h2>思い出が時間を<br><span>止めた</span></h2>
+      <p>
+        泣き笑いにしたあの時<br>
+        私たちの９年間を一つの映像に。
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>CLASS MOVIE 2026</span>
+    <div class="footer-info">
+      <span>このURLやQRコードの共有はおやめください。</span>
+      <span id="current-datetime">日時を表示中...</span>
+      <span>卒業まであと <b id="footer-countdown">--</b> 日</span>
+    </div>
+  </footer>
+
+  <script>
+    const loginForm = document.querySelector("#login-form");
+    const loginScreen = document.querySelector("#login-screen");
+    const loginButton = document.querySelector("#login-button");
+    const loginError = document.querySelector("#login-error");
+    const authScreen = document.querySelector("#auth-screen");
+
+    const dateTimeDisplay = document.querySelector("#current-datetime");
+    const authCountdown = document.querySelector("#auth-countdown");
+    const footerCountdown = document.querySelector("#footer-countdown");
+
+    function updateDateAndCountdown() {
+      const now = new Date();
+
+      dateTimeDisplay.textContent = new Intl.DateTimeFormat("ja-JP", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      }).format(now);
+
+      // 次に来る3月16日までの日数を計算
+      let graduationYear = now.getFullYear();
+      let graduationDate = new Date(graduationYear, 2, 16);
+
+      if (
+        now.getMonth() > 2 ||
+        (now.getMonth() === 2 && now.getDate() > 16)
+      ) {
+        graduationYear += 1;
+        graduationDate = new Date(graduationYear, 2, 16);
+      }
+
+      const today = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()
+      );
+
+      const daysLeft = Math.ceil(
+        (graduationDate - today) / (1000 * 60 * 60 * 24)
+      );
+
+      authCountdown.textContent = daysLeft;
+      footerCountdown.textContent = daysLeft;
+    }
+
+    updateDateAndCountdown();
+    setInterval(updateDateAndCountdown, 1000);
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const id = loginForm.elements.username.value;
+      const password = loginForm.elements.password.value;
+
+      if (id !== "rasuto" || password !== "abarero") {
+        loginError.textContent = "IDまたはパスワードが違います。";
+        return;
+      }
+
+      loginError.textContent = "";
+      loginButton.disabled = true;
+      loginButton.textContent = "AUTHENTICATING...";
+
+      setTimeout(() => {
+        loginScreen.classList.add("is-hidden");
+        authScreen.classList.add("is-visible");
+
+        // 「ようこそ」を約3秒表示してからトップページへ
+        setTimeout(() => {
+          authScreen.classList.add("is-leaving");
+
+          setTimeout(() => {
+            authScreen.remove();
+          }, 650);
+        }, 3000);
+      }, 700);
+    });
+  </script>
+</body>
+</html>
